@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "plugins": [
+    "./tui-plugins/session-close.ts",
+    "opencode-side-panel-sessions"
+  ],
+  "session": {
+    "sidebar": "auto",
+    "verbosity": "low"
+  }
+}

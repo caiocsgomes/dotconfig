@@ -10,9 +10,9 @@ CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
 
 # 1. Link global instructions to each tool's expected path.
 mkdir -p "$CONFIG/opencode" "$HOME/.claude" "$HOME/.codex"
-ln -sfn "$CONFIG/AGENTS.md" "$CONFIG/opencode/AGENTS.md"
-ln -sfn "$CONFIG/AGENTS.md" "$HOME/.claude/CLAUDE.md"
-ln -sfn "$CONFIG/AGENTS.md" "$HOME/.codex/AGENTS.md"
+ln -sfn "$CONFIG/agents/AGENTS.md" "$CONFIG/opencode/AGENTS.md"
+ln -sfn "$CONFIG/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
+ln -sfn "$CONFIG/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
 # 2. Targets: ~/.agents/skills (OpenCode, Codex) and ~/.claude/skills (Claude Code).
 TARGETS=("$HOME/.agents/skills" "$HOME/.claude/skills")
