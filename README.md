@@ -22,27 +22,22 @@ fi
 
 ## AI Agent Harness
 
-Shared configuration for OpenCode, Claude Code, and Codex lives in this repository.
+Personal OpenCode configuration lives directly under `opencode/` with no symlink script required.
 
-- `agents/AGENTS.md`: Global instructions loaded by all three tools.
-- `agents/skills/`: Personal skills in the `SKILL.md` standard format.
-- `agents/sync.sh`: Links `AGENTS.md` and skills into each tool's default path.
-- `opencode/`: Personal OpenCode config (`opencode.json`, `cli.json`, and TUI plugins).
+- `opencode/AGENTS.md`: Global instructions loaded in every OpenCode session.
+- `opencode/opencode.json`: Global plugins, worktree directory (`.worktrees`), and git safety permissions.
+- `opencode/cli.json`: Terminal UI preferences and TUI plugins.
+- `opencode/skills/`: Personal skills in the standard `SKILL.md` format.
+- `opencode/commands/`: Reusable slash commands (`/learn`, `/review`).
+- `opencode/agents/`: Custom subagents (`reviewer`).
 
-Private work files stay outside this repository under `~/code/`:
-- `~/code/AGENTS.md`: Work-specific instructions (`~/code/CLAUDE.md` symlinks to it).
-- `~/code/work-skills/`: Private work skills (linked automatically by `sync.sh` when present).
-- `~/code/opencode.json`: Work providers, plugins, and MCP servers for OpenCode.
+Private work files stay outside this repository under `~/code/` and load automatically only inside `~/code/`:
 
-### Setup
+- `~/code/AGENTS.md`: Work-specific instructions.
+- `~/code/opencode.json`: Work providers, plugins, MCP servers, `/digest` command, and `"skills": ["~/code/work-skills"]`.
+- `~/code/work-skills/`: Private work skills.
 
-Run the sync script on a new machine, or after you add or remove a skill folder:
-
-```bash
-~/.config/agents/sync.sh
-```
-
-Edits to `AGENTS.md` or existing `SKILL.md` files apply immediately through the symlinks. Auth credentials stay in each tool's default location and out of git.
+Auth credentials stay in OpenCode's default data directory (`~/.local/share/opencode/`) and out of git.
 
 ## Sources
 

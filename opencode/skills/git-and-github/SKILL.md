@@ -96,7 +96,7 @@ Also check conversation-level comments (`gh api repos/OWNER/REPO/issues/NUMBER/c
 ### Step 2 — Launch the watcher in the background
 
 ```bash
-~/.config/agents/skills/git-and-github/scripts/pr-comment-watch.sh OWNER/REPO NUMBER --reset
+~/.config/opencode/skills/git-and-github/scripts/pr-comment-watch.sh OWNER/REPO NUMBER --reset
 ```
 
 - Run it in the background using the shell tool's background option. It polls every 30s and **exits the moment an unseen comment appears** — that exit is what surfaces the comment mid-session.
